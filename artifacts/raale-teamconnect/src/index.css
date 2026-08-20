@@ -106,6 +106,14 @@
   .fade-up-delay-1 { animation-delay: .08s; }
   .fade-up-delay-2 { animation-delay: .16s; }
   .fade-up-delay-3 { animation-delay: .24s; }
+  .capacity-fill { animation: capacity-fill .8s cubic-bezier(.22, 1, .36, 1) both; transform-origin: left; }
+  .toast-in { animation: toast-in .24s ease both; }
 }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes capacity-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
