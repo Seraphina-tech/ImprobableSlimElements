@@ -6,6 +6,8 @@ export type Candidate = {
   role: string;
   skills: string[];
   availability: string;
+  teamStatus: string;
+  department: string;
   interests: string[];
   bio: string;
   year: string;
