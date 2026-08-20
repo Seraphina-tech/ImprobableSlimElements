@@ -1,0 +1,912 @@
+Modify the EXISTING RAALE TeamConnect application.
+
+IMPORTANT:
+Do NOT rebuild the application from scratch.
+Do NOT replace the current architecture unnecessarily.
+Do NOT add Firebase, authentication, AI APIs, or a backend.
+
+The current RAALE-style visual design and core functionality should be
+preserved.
+
+This update focuses on:
+1. Flexible hackathon team sizes
+2. More professional product language
+3. Better UX
+4. Subtle professional animations
+5. More polished visual hierarchy
+6. Removing awkward marketing language
+
+==================================================
+1. PRODUCT LANGUAGE — IMPORTANT
+==================================================
+
+Remove the phrase:
+
+"Find the missing piece."
+
+Do NOT use it anywhere in the application.
+
+It feels artificial and slightly awkward.
+
+Use more natural professional language.
+
+PRIMARY PRODUCT TAGLINE:
+
+"Build the right team, faster."
+
+Alternative supporting line:
+
+"Find teammates whose skills complement yours."
+
+Use:
+
+"Complete Your Team"
+
+for an existing team looking for additional members.
+
+Use:
+
+"Find a Team"
+
+for an individual student who wants to join an existing team.
+
+Use:
+
+"Recommended Teammates"
+
+for the ranked candidate results.
+
+Use:
+
+"Team Skill Gap"
+
+for the section that explains what skills the current team lacks.
+
+Use:
+
+"Team Matches"
+
+or:
+
+"Teams That Need Your Skills"
+
+for the reverse student-to-team matching experience.
+
+Do NOT use excessive marketing slogans.
+
+The application should sound like a serious university technology product.
+
+==================================================
+2. FLEXIBLE TEAM SIZE — CRITICAL
+==================================================
+
+NEVER hardcode:
+
+"3 members"
+
+as a universal rule.
+
+Different hackathons can have different team-size requirements.
+
+Each hackathon must have:
+
+minTeamSize
+maxTeamSize
+
+Example demo data:
+
+Hackathon 1:
+#5 IT Happens @ RAALE
+minTeamSize: 3
+maxTeamSize: 3
+
+Hackathon 2:
+AI Innovation Challenge
+minTeamSize: 2
+maxTeamSize: 5
+
+Hackathon 3:
+Smart Campus Challenge
+minTeamSize: 3
+maxTeamSize: 5
+
+The UI must dynamically display the correct requirement.
+
+Examples:
+
+If min = 3 and max = 3:
+
+"Team size: 3 members"
+
+If min = 2 and max = 5:
+
+"Team size: 2–5 members"
+
+If min = 3 and max = 5:
+
+"Team size: 3–5 members"
+
+Do not display hardcoded team sizes anywhere.
+
+==================================================
+3. DYNAMIC TEAM CAPACITY
+==================================================
+
+The Team Dashboard must calculate:
+
+currentMembers
+maxTeamSize
+
+Example:
+
+2 / 5 members
+
+or:
+
+3 / 3 members
+
+Display a small progress indicator.
+
+Example:
+
+TEAM CAPACITY
+
+2 / 5 members
+
+████████░░░░
+
+"3 spots remaining"
+
+If the team reaches the maximum:
+
+5 / 5 members
+
+show:
+
+"Team is full"
+
+and disable:
+
+[ Add Teammate ]
+
+[ Find Teammate ]
+
+unless the team explicitly removes a member.
+
+If the minimum required number has not been reached:
+
+Example:
+
+2 / 3 members
+
+show:
+
+"1 more member required"
+
+If the minimum has been satisfied:
+
+3 / 5 members
+
+show:
+
+"Team can participate — 2 spots remaining"
+
+Make this logic dynamic.
+
+==================================================
+4. CREATE TEAM
+==================================================
+
+When creating a team, the selected hackathon determines:
+
+minimum team size
+maximum team size
+
+Do NOT ask the student to manually enter a maximum team size.
+
+The hackathon defines it.
+
+Show:
+
+Hackathon:
+AI Innovation Challenge
+
+Team requirement:
+2–5 members
+
+Then:
+
+Team Name
+Your Role
+Required Skills
+
+After creation, the Team Dashboard uses that hackathon's team-size
+rules automatically.
+
+==================================================
+5. TEAM GAP LOGIC
+==================================================
+
+Do not assume:
+
+"team is missing a member"
+
+simply because the team is below maximum capacity.
+
+These are two different concepts.
+
+TEAM CAPACITY:
+How many people can be in the team?
+
+TEAM SKILL GAP:
+What skills does the team currently lack?
+
+Example:
+
+Hackathon allows:
+2–5 members
+
+Current team:
+3 members
+
+The team may still have:
+
+"Team has capacity for 2 more members."
+
+But if all required skills are already covered:
+
+"Your team's core skills are covered."
+
+Do NOT incorrectly say:
+
+"Missing teammate"
+
+just because there is an empty slot.
+
+==================================================
+6. TEAM SKILL GAP
+==================================================
+
+Use:
+
+TEAM SKILL GAP
+
+Then explain:
+
+"These skills are not currently represented in your team."
+
+Example:
+
+React
+UI/UX
+
+Button:
+
+[ Complete Your Team ]
+
+Supporting text:
+
+"Browse students whose skills complement your current team."
+
+This is more natural than "Find the missing piece."
+
+==================================================
+7. MATCHING PAGE LANGUAGE
+==================================================
+
+Change the Smart Matches page title to:
+
+"Recommended Teammates"
+
+Supporting text:
+
+"Students whose skills and roles complement your team's current needs."
+
+At the top show:
+
+YOUR TEAM NEEDS
+
+[ React ]
+[ UI/UX ]
+
+Then:
+
+TOP RECOMMENDATIONS
+
+Example:
+
+96% MATCH
+
+Anusha Karki
+UI/UX Designer
+
+React
+UI/UX
+Figma
+
+Available to join
+
+WHY THIS MATCH?
+
+✓ Covers React
+✓ Covers UI/UX
+✓ Complements your current team
+✓ Available for this hackathon
+
+[ View Profile ]
+
+[ Connect ]
+
+==================================================
+8. INDIVIDUAL STUDENT FLOW
+==================================================
+
+For students without a team, use:
+
+FIND A TEAM
+
+Title:
+
+"Find a Team"
+
+Supporting text:
+
+"Discover teams that are looking for your skills."
+
+Then show:
+
+YOUR PROFILE
+
+Role:
+Frontend Developer
+
+Skills:
+React
+JavaScript
+Figma
+
+Availability:
+Looking for a team
+
+Then:
+
+TEAMS THAT NEED YOUR SKILLS
+
+Example:
+
+Innovators
+
+3 / 5 members
+
+Needs:
+React
+UI/UX
+
+Your match:
+94%
+
+[ View Team ]
+
+[ Request to Join ]
+
+==================================================
+9. REMOVE AWKWARD COPY
+==================================================
+
+Review the ENTIRE application for awkward, generic, or AI-generated
+marketing language.
+
+Remove phrases like:
+
+"Find the missing piece."
+
+"quiet study spaces"
+
+or any unrelated text.
+
+Do not use exaggerated startup-style phrases.
+
+Use simple, professional university-product language.
+
+Preferred tone:
+
+Clear
+Professional
+Friendly
+Concise
+Useful
+
+Examples:
+
+Instead of:
+
+"Three people stand out for what Innovators needs next."
+
+Use:
+
+"Recommended teammates based on your team's current skills."
+
+Instead of:
+
+"Discover quiet study spaces..."
+
+Use:
+
+"Find teammates whose skills complement your team."
+
+Instead of:
+
+"Find the missing piece."
+
+Use:
+
+"Complete Your Team."
+
+==================================================
+10. PROFESSIONAL MICRO-ANIMATIONS
+==================================================
+
+Add subtle, polished animations throughout the application.
+
+IMPORTANT:
+
+Animations should make the application feel premium and responsive,
+NOT flashy.
+
+Use CSS transitions and lightweight React animation where appropriate.
+
+Do NOT install a large animation framework unless already present.
+
+Preferred animations:
+
+A. PAGE TRANSITIONS
+
+When navigating between major pages:
+
+- subtle fade
+- slight upward movement
+- approximately 150–250ms
+
+B. CARD ENTRANCE
+
+When match cards appear:
+
+- fade in
+- slight upward slide
+- stagger the cards very slightly
+
+Example:
+
+Top match appears first.
+Second appears shortly after.
+Third appears after that.
+
+Keep it subtle.
+
+C. MATCH SCORE
+
+When a match card loads:
+
+Animate the score from:
+
+0%
+
+to:
+
+96%
+
+over approximately 700–1000ms.
+
+The final score must come from the actual matching calculation.
+
+D. TEAM CAPACITY
+
+The capacity progress bar should animate when the page loads.
+
+Example:
+
+2 / 5
+
+The bar smoothly fills to the correct percentage.
+
+E. SKILL GAP
+
+When displaying missing skills:
+
+Allow skill badges to appear with a very subtle fade/slide.
+
+F. BUTTON HOVER
+
+Buttons should have subtle:
+
+- elevation
+- background transition
+- slight movement
+
+Do NOT make buttons bounce.
+
+G. CONNECT SUCCESS
+
+When clicking Connect:
+
+Show a polished success state.
+
+Example:
+
+✓
+
+Connection request sent
+
+"Your request has been sent to Anusha Karki."
+
+Use a subtle checkmark animation.
+
+H. PROFILE SAVE
+
+After saving profile changes:
+
+Show a compact success toast:
+
+"Profile updated."
+
+It should disappear automatically.
+
+==================================================
+11. DO NOT OVER-ANIMATE
+==================================================
+
+Avoid:
+
+- bouncing cards
+- spinning elements
+- excessive glow
+- flashing effects
+- parallax
+- huge page transitions
+- animated gradients
+- neon effects
+- continuous motion
+- distracting background animations
+
+The design should feel like a professional SaaS/university platform.
+
+Think:
+
+"Modern RAALE product"
+
+not:
+
+"Gaming website."
+
+==================================================
+12. IMPROVE THE HERO / HEADER
+==================================================
+
+Use:
+
+RAALE TeamConnect
+
+"Build the right team, faster."
+
+Small supporting text:
+
+"Find teammates whose skills complement yours."
+
+Do not use:
+
+"Find the missing piece."
+
+The header should be clean and restrained.
+
+==================================================
+13. IMPROVE TEAM DASHBOARD
+==================================================
+
+Structure the Team Dashboard with clear hierarchy:
+
+---------------------------------------
+
+← #5 IT Happens @ RAALE
+
+TEAM DASHBOARD
+
+Innovators
+
+2 / 3 members
+
+[ Team capacity indicator ]
+
+---------------------------------------
+
+TEAM MEMBERS
+
+Aarav Shrestha
+AI/ML Developer
+
+Bibek Gurung
+Backend Developer
+
++ Add teammate
+
+---------------------------------------
+
+TEAM SKILLS
+
+Python
+Machine Learning
+Backend
+Firebase
+
+---------------------------------------
+
+TEAM SKILL GAP
+
+Your team currently needs:
+
+React
+UI/UX
+
+"These skills are not currently represented in your team."
+
+[ Complete Your Team ]
+
+---------------------------------------
+
+This should feel clean and easy to understand.
+
+==================================================
+14. HACKATHON CARDS
+==================================================
+
+Hackathon cards must display the correct team-size requirement
+dynamically.
+
+Example:
+
+#5 IT Happens @ RAALE
+
+20 Aug 2026
+5:00 PM – 8:00 PM
+
+Team size:
+3 members
+
+--------------------------------
+
+AI Innovation Challenge
+
+Team size:
+2–5 members
+
+--------------------------------
+
+Smart Campus Challenge
+
+Team size:
+3–5 members
+
+Do not use generic "3 members" everywhere.
+
+==================================================
+15. CREATE / JOIN CHOICE
+==================================================
+
+On Hackathon Details, make the two paths visually clear.
+
+Heading:
+
+HOW DO YOU WANT TO PARTICIPATE?
+
+Card 1:
+
+CREATE A TEAM
+
+"Start a team and invite students whose skills complement yours."
+
+[ Create a Team ]
+
+Card 2:
+
+FIND A TEAM
+
+"Join an existing team that needs your skills."
+
+[ Find a Team ]
+
+Use subtle hover animations.
+
+Do not make the cards look like huge promotional banners.
+
+==================================================
+16. PROFILE EXPERIENCE
+==================================================
+
+Keep the profile functionality from the previous update.
+
+A student can:
+
+- select role
+- add skills
+- remove skills
+- select availability
+- edit department/year if needed
+
+Show:
+
+ROLE
+
+Frontend Developer
+
+SKILLS
+
+React
+JavaScript
+Figma
+
+AVAILABILITY
+
+🟢 Looking for a team
+
+Use subtle transitions when editing/saving.
+
+==================================================
+17. MATCHING QUALITY
+==================================================
+
+The most important matching example MUST remain:
+
+Team skills:
+
+Python
+AI/ML
+Backend
+Firebase
+
+Missing:
+
+React
+UI/UX
+
+Top candidate:
+
+Anusha Karki
+
+Role:
+UI/UX Designer / Frontend
+
+Skills:
+UI/UX
+React
+Figma
+
+Availability:
+Available to join
+
+She should rank highly because she covers BOTH missing skills.
+
+Other candidates should be relevant.
+
+Do not display irrelevant candidates such as Flutter or Cybersecurity
+unless their skills actually help the team's requirements.
+
+==================================================
+18. MATCH SCORE
+==================================================
+
+Keep the existing deterministic JavaScript scoring system.
+
+Suggested weighting:
+
+Missing skill coverage: 60%
+Role complementarity: 20%
+Availability: 10%
+Hackathon interest: 10%
+
+Make sure the score is calculated rather than manually displayed.
+
+Use the demo data so the best candidate naturally receives a high score.
+
+==================================================
+19. RESPONSIVE DESIGN
+==================================================
+
+Preserve the current responsive design.
+
+Desktop:
+Two-column dashboard layouts where appropriate.
+
+Mobile:
+Single-column layouts.
+
+Cards should stack naturally.
+
+Buttons should become full-width when appropriate.
+
+No horizontal scrolling.
+
+Animations must also remain subtle on mobile.
+
+==================================================
+20. FINAL VISUAL POLISH
+==================================================
+
+Perform a final visual polish pass.
+
+Check:
+
+- consistent spacing
+- consistent card radius
+- consistent button heights
+- consistent font sizes
+- consistent icon sizing
+- aligned card content
+- readable text
+- accessible contrast
+- clean empty states
+- professional badges
+- no awkward copy
+- no unnecessary UI elements
+
+The final product should feel cohesive.
+
+==================================================
+21. FINAL PRODUCT POSITIONING
+==================================================
+
+The final message of the product should be:
+
+"TeamConnect helps students form better hackathon teams by connecting
+people based on complementary skills and team needs."
+
+Not:
+
+"Find the missing piece."
+
+The key concepts are:
+
+BUILD A TEAM
+FIND A TEAM
+IDENTIFY SKILL GAPS
+RECOMMEND TEAMMATES
+CONNECT
+
+==================================================
+22. FINAL ACCEPTANCE TEST
+==================================================
+
+Before finishing, run the application and test:
+
+1. Open Hackathons.
+2. Open #5 IT Happens @ RAALE.
+3. Verify team size shows 3 members.
+4. Open another demo hackathon.
+5. Verify its different team-size requirement is displayed correctly.
+6. Create a team.
+7. Verify the team capacity uses the selected hackathon's limits.
+8. Add/remove team members.
+9. Verify capacity updates.
+10. Verify skill gap updates independently from team capacity.
+11. Open Complete Your Team.
+12. Verify relevant teammates appear.
+13. Verify match score animation.
+14. Verify match explanation.
+15. Click Connect.
+16. Verify success animation/toast.
+17. Open Find a Team.
+18. Verify teams are ranked according to the student's skills.
+19. Request to Join.
+20. Verify success state.
+21. Edit profile.
+22. Add/remove skills.
+23. Change role.
+24. Change availability.
+25. Verify matching responds to profile changes.
+26. Test mobile layout.
+27. Check for awkward/unrelated text.
+28. Check browser console for critical errors.
+
+Do not rebuild the project.
+
+Preserve what already works.
+
+Make this a focused professional polish and UX improvement pass.
