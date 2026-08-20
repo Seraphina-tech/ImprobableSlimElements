@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "RAALE TeamConnect"
+description = "A standalone prototype for RAALE that helps student hackathon teams identify missing skills, discover complementary teammates, and send connection requests using explainable local matching data."
+version = "1.0.0"
+id = "artifacts/raale-teamconnect"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26240
+
+[services.development]
+run = "pnpm --filter @workspace/raale-teamconnect run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/raale-teamconnect", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/raale-teamconnect/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26240"
+BASE_PATH = "/"

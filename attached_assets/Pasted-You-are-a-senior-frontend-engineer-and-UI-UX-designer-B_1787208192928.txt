@@ -1,0 +1,1099 @@
+You are a senior frontend engineer and UI/UX designer.
+
+Build a complete, polished, responsive web application prototype called:
+
+RAALE TeamConnect
+
+TAGLINE:
+"Find the missing teammate. Build the right team."
+
+==================================================
+1. IMPORTANT PROJECT CONTEXT
+==================================================
+
+RAALE (Rathinam's Advanced Active Learning Ecosystem) is an existing
+student platform used by Rathinam Technical Campus.
+
+The existing RAALE platform already has:
+- Student dashboard
+- Skill Passport
+- Hackathon section
+- Hackathon registration
+- Team formation
+- Team leader information
+- Hackathon history
+
+This project is NOT a replacement for RAALE.
+
+It is a proposed enhancement to the existing RAALE Hackathon experience.
+
+The specific problem we are solving is:
+
+RAALE allows students to form hackathon teams, but students may still
+struggle to find the RIGHT teammates with complementary skills.
+
+For example:
+
+A team has:
+Python
+AI/ML
+Backend
+
+But needs:
+UI/UX
+Frontend / React
+
+Instead of asking friends or searching manually, TeamConnect helps
+identify the missing skills and recommends suitable students.
+
+IMPORTANT:
+This is a standalone prototype.
+
+Do NOT claim that this application is actually connected to RAALE's
+private backend, database, APIs, Microsoft authentication, or Skill
+Passport system.
+
+Represent future RAALE integration as FUTURE SCOPE only.
+
+==================================================
+2. CORE PRODUCT IDEA
+==================================================
+
+TeamConnect is a smart team-formation layer for the existing RAALE
+Hackathon system.
+
+CORE FLOW:
+
+Hackathon
+   ↓
+My Team
+   ↓
+Analyze Team Skills
+   ↓
+Detect Missing Skills
+   ↓
+Find Missing Teammate
+   ↓
+Rank Suitable Students
+   ↓
+Show Compatibility Score
+   ↓
+Explain Why They Match
+   ↓
+Connect
+
+The most important feature is:
+
+FIND MISSING TEAMMATE
+
+The product should NOT feel like a social media platform or dating app.
+
+It should feel like a clean university productivity platform.
+
+==================================================
+3. DESIGN DIRECTION — VERY IMPORTANT
+==================================================
+
+Use the provided RAALE screenshots as visual inspiration.
+
+The existing RAALE interface is:
+
+- clean
+- professional
+- white/light-blue background
+- blue primary color
+- rounded cards
+- subtle shadows
+- thin borders
+- large clean headings
+- lots of whitespace
+- pill-shaped badges
+- simple line icons
+- dashboard/card-based layouts
+
+MATCH THIS VISUAL LANGUAGE.
+
+DO NOT use:
+- dark neon theme
+- cyberpunk design
+- gaming design
+- excessive gradients
+- glassmorphism everywhere
+- huge animations
+- social media style
+- dating app style
+
+The result should look like:
+
+"A new feature that could naturally exist inside RAALE."
+
+==================================================
+4. COLOR SYSTEM
+==================================================
+
+Primary:
+Rathinam/RAALE-style bright blue.
+
+Use blue for:
+- primary buttons
+- active navigation
+- icons
+- important highlights
+- links
+- progress indicators
+
+Background:
+Very light blue/white.
+
+Cards:
+White.
+
+Text:
+Dark navy/charcoal.
+
+Secondary text:
+Muted blue-gray.
+
+Success:
+Green.
+
+Warning:
+Orange.
+
+Error:
+Red.
+
+Use colors consistently.
+
+Do not overuse gradients.
+
+==================================================
+5. TYPOGRAPHY
+==================================================
+
+Use a modern clean sans-serif font.
+
+Headings:
+Bold, dark navy.
+
+Body:
+Readable dark gray/navy.
+
+Small labels:
+Muted blue-gray, slightly uppercase where appropriate.
+
+Maintain the visual hierarchy seen in RAALE.
+
+==================================================
+6. KEEP THE APPLICATION SIMPLE
+==================================================
+
+This is a prototype intended to be built quickly and demonstrated.
+
+DO NOT over-engineer it.
+
+Do NOT create:
+- Node/Express backend
+- complex authentication
+- microservices
+- AI APIs
+- machine learning infrastructure
+- chat
+- social feed
+- likes
+- followers
+- comments
+- payments
+- admin dashboard
+- notifications center
+- video calls
+- complicated profile systems
+- full RAALE recreation
+- actual RAALE API integration
+
+The project should focus almost entirely on:
+
+HACKATHON → TEAM → MISSING SKILL → MATCH → CONNECT
+
+==================================================
+7. TECHNOLOGY
+==================================================
+
+Use:
+
+React
+Vite
+JavaScript
+Tailwind CSS
+
+For the MVP, use local/mock data instead of requiring Firebase.
+
+IMPORTANT:
+Do NOT make Firebase a requirement for the first working version.
+
+The application must run immediately after starting the Replit project.
+
+Structure the code cleanly enough that Firebase could be added later.
+
+Do not install unnecessary dependencies.
+
+==================================================
+8. APPLICATION STRUCTURE
+==================================================
+
+Create these main screens:
+
+1. Hackathons
+2. Hackathon Details
+3. Team Dashboard
+4. Find Teammate / Smart Matches
+5. Connection confirmation
+
+You may create small supporting components/pages where necessary,
+but DO NOT create unnecessary pages.
+
+A simple profile view may be implemented as a modal or small page
+if needed for the demo.
+
+==================================================
+9. NAVIGATION
+==================================================
+
+Create a simple RAALE-style top navigation.
+
+Left:
+
+RATHINAM
+RAALE
+
+Right:
+
+myLearn
+Hackathon
+Support
+Profile / Student
+
+Keep it visually similar to the provided RAALE screenshots.
+
+For the prototype, only Hackathon and TeamConnect functionality
+needs to be active.
+
+Other navigation items can be visual placeholders.
+
+Do not recreate the entire RAALE dashboard.
+
+==================================================
+10. SCREEN 1 — HACKATHONS
+==================================================
+
+Create a page that looks like an improved version of the existing
+RAALE Hackathons page.
+
+Top:
+
+← Dashboard
+
+[Blue trophy icon]
+
+Hackathons
+
+"Register, form your team, and submit your project."
+
+Create several realistic demo hackathons.
+
+The primary demo hackathon must be:
+
+#5 IT Happens @ RAALE
+
+Date:
+20 Aug 2026
+
+Time:
+5:00 PM – 8:00 PM
+
+Team size:
+Up to 3 members
+
+Status:
+Closed / Demo
+
+For the prototype, make it clickable despite the original event
+being shown as closed.
+
+Add a small badge:
+
+"TeamConnect Demo"
+
+The card should contain:
+
+- title
+- date
+- time
+- team size
+- status
+- team information
+- Open button
+
+Use the visual structure of the actual RAALE screenshot.
+
+==================================================
+11. SCREEN 2 — HACKATHON DETAILS
+==================================================
+
+When clicking Open:
+
+Show:
+
+#5 IT Happens @ RAALE
+
+Code. Collaborate. Create Impact.
+
+Date:
+20 Aug 2026
+5:00 PM – 8:00 PM
+
+Team size:
+Up to 3 members
+
+Status:
+Team Formation
+
+Show a section:
+
+TEAM FORMATION
+
+"Already have a team? View your team."
+
+"Need a teammate? Find the missing skill."
+
+Primary button:
+
+[ Find Missing Teammate ]
+
+Secondary button:
+
+[ View My Team ]
+
+Keep this page simple.
+
+==================================================
+12. SCREEN 3 — TEAM DASHBOARD
+==================================================
+
+This is the most important screen after Smart Matches.
+
+Display:
+
+TEAM: Innovators
+
+Hackathon:
+#5 IT Happens @ RAALE
+
+TEAM MEMBERS
+
+1. Rahul
+AI/ML • Python
+
+2. Krishna
+Backend • Firebase
+
+3. [Open Slot]
+Missing teammate
+
+Use clean white cards.
+
+Then show:
+
+TEAM SKILLS
+
+Python
+AI/ML
+Backend
+Firebase
+
+Then show:
+
+TEAM GAP
+
+⚠ Your team is missing:
+
+UI/UX
+Frontend / React
+
+Explain:
+
+"Adding a UI/UX or Frontend teammate could strengthen your team."
+
+Then a large primary button:
+
+[ Find Missing Teammate ]
+
+==================================================
+13. TEAM SKILL DETECTION
+==================================================
+
+Implement actual JavaScript logic.
+
+Example hackathon required skills:
+
+Python
+AI/ML
+Backend
+Frontend
+UI/UX
+
+Current team skills:
+
+Python
+AI/ML
+Backend
+Firebase
+
+The application should calculate:
+
+Missing skills =
+required skills not covered by current team
+
+Expected result:
+
+Frontend
+UI/UX
+
+Do not simply hardcode the displayed result.
+
+Create a reusable function such as:
+
+getMissingSkills(requiredSkills, teamMembers)
+
+Normalize capitalization.
+
+For example:
+
+React
+react
+REACT
+
+should be considered the same skill.
+
+Remove duplicates.
+
+==================================================
+14. SCREEN 4 — FIND MISSING TEAMMATE
+==================================================
+
+This is the MAIN WOW SCREEN.
+
+Page title:
+
+Find Your Missing Teammate
+
+Subtitle:
+
+"Based on your team's current skills, these students could help
+complete your team."
+
+Show:
+
+YOUR TEAM NEEDS
+
+[ UI/UX ]
+[ Frontend / React ]
+
+Then show ranked candidate cards.
+
+Example demo students:
+
+Anusha Karki
+AI & ML • 2nd Year
+
+Skills:
+UI/UX
+React
+Figma
+
+Availability:
+Available
+
+Priya Sharma
+CSE • 2nd Year
+
+Skills:
+UI/UX
+Figma
+
+Availability:
+Available
+
+Karan Kumar
+IT • 2nd Year
+
+Skills:
+React
+JavaScript
+
+Availability:
+Available
+
+==================================================
+15. MATCHING ALGORITHM
+==================================================
+
+Do NOT use AI APIs.
+
+Do NOT use machine learning.
+
+Use a simple explainable JavaScript scoring system.
+
+Score candidates based primarily on:
+
+1. Missing skill match — 60%
+2. Role complementarity — 20%
+3. Availability — 10%
+4. Hackathon interest — 10%
+
+Total = 100%.
+
+The exact implementation can be simplified as long as the score is
+deterministic and explainable.
+
+For example:
+
+If team needs:
+UI/UX
+React
+
+Candidate has:
+UI/UX
+React
+Figma
+
+They should rank very highly.
+
+If candidate has only UI/UX:
+they should rank below someone who has both.
+
+Candidates who are unavailable should rank lower.
+
+Sort candidates from highest score to lowest.
+
+Display realistic scores such as:
+
+96%
+89%
+82%
+
+Do not make every candidate 100%.
+
+==================================================
+16. MATCH CARD DESIGN
+==================================================
+
+Each candidate card should show:
+
+--------------------------------
+96% MATCH
+
+Anusha Karki
+
+AI & ML • 2nd Year
+
+UI/UX
+React
+Figma
+
+🟢 Available
+
+WHY THIS MATCH?
+
+✓ Has missing UI/UX skill
+✓ Has missing React skill
+✓ Complementary role
+✓ Available
+
+[ View Profile ] [ Connect ]
+--------------------------------
+
+The 96% score should be visually prominent.
+
+Use a circular progress indicator or clean score badge similar
+to the circular score style seen in the RAALE dashboard.
+
+Do not make it overly decorative.
+
+==================================================
+17. MATCH EXPLANATION
+==================================================
+
+Every score must have a simple explanation.
+
+Example:
+
+96% Match
+
+✓ 2/2 missing skills covered
+✓ Fills a missing team role
+✓ Available for the event
+✓ Interested in hackathons
+
+This is important because the user should understand WHY the person
+was recommended.
+
+==================================================
+18. CONNECT FUNCTION
+==================================================
+
+When the user clicks:
+
+[ Connect ]
+
+Do not open chat.
+
+Instead show a simple success state/modal:
+
+✓ Connection Request Sent
+
+"Your request has been sent to Anusha Karki."
+
+Button:
+
+[ Back to Team ]
+
+Also change the candidate button to:
+
+Request Sent
+
+Disable duplicate requests.
+
+Keep this extremely simple.
+
+==================================================
+19. OPTIONAL SIMPLE PROFILE MODAL
+==================================================
+
+When clicking:
+
+[ View Profile ]
+
+show a clean modal containing:
+
+Name
+Department
+Year
+Role
+Skills
+Availability
+
+Example:
+
+Anusha Karki
+AI & ML • 2nd Year
+
+Role:
+UI/UX / Frontend
+
+Skills:
+UI/UX
+React
+Figma
+
+Availability:
+Available
+
+[ Connect ]
+
+Do not build a complicated social profile.
+
+==================================================
+20. DEMO DATA
+==================================================
+
+Use local JavaScript data.
+
+Create:
+
+At least 10 student records.
+
+At least 3 hackathons.
+
+At least 2 teams.
+
+Several skill combinations.
+
+Use realistic student-style data.
+
+Important demo team:
+
+Team:
+Innovators
+
+Members:
+Rahul
+Krishna
+
+Skills:
+Python
+AI/ML
+Backend
+Firebase
+
+Missing:
+UI/UX
+React / Frontend
+
+Top candidate:
+Anusha Karki
+
+Skills:
+UI/UX
+React
+Figma
+
+Make the main demo flow work immediately.
+
+==================================================
+21. MAIN DEMO FLOW
+==================================================
+
+The entire application must allow this:
+
+1. Open Hackathons.
+2. See #5 IT Happens @ RAALE.
+3. Click Open.
+4. See Hackathon Details.
+5. Click View My Team.
+6. See Innovators team.
+7. See team members.
+8. See team skills.
+9. See detected missing skills.
+10. Click Find Missing Teammate.
+11. See ranked candidates.
+12. See Anusha as a high-ranking candidate.
+13. See 96% style compatibility score.
+14. See why she matches.
+15. Click Connect.
+16. See "Connection Request Sent."
+17. Return to team.
+
+This flow must work WITHOUT any backend setup.
+
+==================================================
+22. RAALE VISUAL DETAILS TO REPLICATE
+==================================================
+
+Based on the reference screenshots:
+
+Use:
+
+- white/light-blue page background
+- centered content container
+- blue primary buttons
+- white cards
+- rounded corners
+- subtle shadows
+- thin light borders
+- blue outlined secondary buttons
+- compact badges
+- small icons inside light blue circles
+- generous whitespace
+- clean dashboard layout
+- blue circular score visuals
+- muted blue-gray secondary text
+- bold navy headings
+
+The RAALE screenshot uses a lot of white space and restrained visual
+elements.
+
+Follow that approach.
+
+==================================================
+23. RESPONSIVE DESIGN
+==================================================
+
+The website must work properly on:
+
+Desktop
+Laptop
+Tablet
+Mobile
+
+On mobile:
+
+- navigation should collapse cleanly
+- cards should stack
+- buttons should become full-width when necessary
+- match cards should remain readable
+- no horizontal scrolling
+- score should remain visible
+- team members should stack vertically
+
+==================================================
+24. UX DETAILS
+==================================================
+
+Add small professional interactions:
+
+- hover states
+- button loading/disabled state where appropriate
+- smooth but subtle transitions
+- success feedback
+- empty states
+- clear labels
+
+Do NOT use excessive animation.
+
+==================================================
+25. EMPTY STATES
+==================================================
+
+Include simple handling for:
+
+No missing skills:
+
+"Your team looks complete!"
+
+No candidates:
+
+"No suitable teammates found yet."
+
+Connection sent:
+
+"Connection request sent."
+
+==================================================
+26. CODE STRUCTURE
+==================================================
+
+Keep the React project simple.
+
+Suggested structure:
+
+src/
+  components/
+    Navbar.jsx
+    HackathonCard.jsx
+    TeamMemberCard.jsx
+    MatchCard.jsx
+    SkillBadge.jsx
+    ScoreCircle.jsx
+
+  pages/
+    Hackathons.jsx
+    HackathonDetails.jsx
+    TeamDashboard.jsx
+    Matches.jsx
+
+  data/
+    demoData.js
+
+  utils/
+    matching.js
+    skillGap.js
+
+  App.jsx
+  main.jsx
+  index.css
+
+Do not create unnecessary files.
+
+Keep business logic separate from UI.
+
+==================================================
+27. MATCHING LOGIC SEPARATION
+==================================================
+
+Create:
+
+utils/skillGap.js
+
+for:
+
+getMissingSkills()
+
+Create:
+
+utils/matching.js
+
+for:
+
+calculateMatch()
+
+The UI should call these functions.
+
+Do not hardcode all calculations inside MatchCard.jsx.
+
+==================================================
+28. NO DATABASE FOR V1
+==================================================
+
+IMPORTANT:
+
+Do NOT spend development time setting up Firebase.
+
+Do NOT require environment variables.
+
+Do NOT require API keys.
+
+Do NOT require external services.
+
+Use local demo data.
+
+The purpose of this version is to create a polished, functional
+prototype that can be shown to students, faculty, and judges.
+
+Firebase/real-time persistence can be added in a future version.
+
+==================================================
+29. FUTURE SCOPE
+==================================================
+
+You may mention future scope in a small section or README:
+
+- Firebase / Firestore persistence
+- RAALE Microsoft authentication
+- Integration with RAALE Skill Passport
+- Real RAALE Hackathon API integration
+- Real-time student availability
+- Chat
+- Skill verification
+- ML-assisted recommendations
+
+IMPORTANT:
+
+Clearly label these as FUTURE SCOPE.
+
+Never pretend they are implemented.
+
+==================================================
+30. GITHUB README
+==================================================
+
+Create a concise professional README.md.
+
+Include:
+
+Project name
+Problem
+Solution
+Core feature
+Tech stack
+How matching works
+Demo flow
+How to run
+Future scope
+
+Clearly state:
+
+"This is a standalone prototype proposing a smart team-formation
+enhancement for RAALE."
+
+==================================================
+31. ACCESSIBILITY
+==================================================
+
+Use semantic HTML.
+
+Buttons must be accessible.
+
+Forms must have labels.
+
+Maintain readable contrast.
+
+Do not communicate important information through color alone.
+
+==================================================
+32. PERFORMANCE
+==================================================
+
+Keep the application lightweight.
+
+Use only necessary dependencies.
+
+Do not add unnecessary libraries.
+
+Do not add external APIs.
+
+Do not create complex backend architecture.
+
+==================================================
+33. IMPORTANT QUALITY RULE
+==================================================
+
+Do NOT build a generic template.
+
+Do NOT build a generic student dashboard.
+
+The application should specifically communicate:
+
+"RAALE already has Hackathons.
+TeamConnect improves the difficult part:
+finding the right teammates."
+
+==================================================
+34. FINAL ACCEPTANCE TEST
+==================================================
+
+Before finishing, run the application and verify:
+
+✓ Application starts successfully
+✓ No build errors
+✓ No major browser console errors
+✓ Hackathons page works
+✓ Hackathon card opens
+✓ Hackathon details work
+✓ Team dashboard works
+✓ Team skills are displayed
+✓ Missing skills are actually calculated
+✓ Find Missing Teammate works
+✓ Candidates are ranked
+✓ Compatibility score is calculated
+✓ Match explanation is displayed
+✓ Connect works
+✓ Connection confirmation appears
+✓ Main navigation works
+✓ Mobile layout works
+✓ No horizontal overflow
+✓ No major button is dead
+
+Most importantly, test this exact path:
+
+Hackathons
+→ #5 IT Happens @ RAALE
+→ Open
+→ View My Team
+→ Innovators
+→ Missing UI/UX + React
+→ Find Missing Teammate
+→ Anusha 96% style match
+→ Why this match?
+→ Connect
+→ Connection Request Sent
+
+==================================================
+35. FINAL INSTRUCTION
+==================================================
+
+Build the COMPLETE working MVP.
+
+Do not stop after creating only the landing page.
+
+Do not leave the main flow as placeholders.
+
+Do not add unnecessary complexity.
+
+Do not ask for unnecessary clarification.
+
+Make reasonable implementation decisions yourself while following
+this specification.
+
+The highest priority is:
+
+1. Working core flow
+2. RAALE-consistent visual design
+3. Simple and understandable matching
+4. Professional responsive UI
+5. Clean code
+
+The final result should look like a believable new feature/module
+that could naturally be added to RAALE's existing Hackathon section.
+
+Build it now.
